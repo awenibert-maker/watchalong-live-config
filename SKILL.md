@@ -33,7 +33,7 @@ Use `scripts/create_room.py` to create the folder skeleton. `配置前` holds th
 Follow [platform-mapping.md](references/platform-mapping.md) to keep identifiers and fields from crossing platforms.
 
 - **FaceMarket:** create/configure a main avatar and a 1v1 avatar. The usual model setup is Advanced + Hithink for main and Basic + GPT-5.5 for 1v1. Confirm the actual available voice options before saving. Put prompts, profile text, and the 1v1 knowledge file in the FM folder.
-- **FastDH:** prepare the Agent, scenario, Soul/persona, and relevant knowledge. Use the FastDH package and console-upload skills when available and compatible. Save, read back, and compare the actual scenario configuration. Do not apply a program/schedule package to a default watch-along room.
+- **FastDH:** prepare the Agent, scenario, Soul/persona, and relevant knowledge. Use the relevant FastDH field and API references for this default watch-along format. The separate FastDH package-generation and console-upload skills belong to the show-scheduling workflow. Save, read back, and compare the actual scenario configuration. Do not apply a program/schedule package to a default watch-along room.
 - **Manager:** connect the main FaceMarket avatar and FastDH scenario. The user currently handles the background-video file upload when required; prepare the TS/H.264 file first, then continue with the remaining fields.
 - **VivaLive:** connect the Manager room and the corresponding 1v1 avatar ID (this differs from Manager's main-avatar field). Set the room category, title, host image, and cover. Choose a unique user ID from the team's authoritative roster.
 
