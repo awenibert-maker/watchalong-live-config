@@ -1,11 +1,11 @@
 ---
 name: watchalong-live-config
-description: Prepare and configure default watch-along digital-human livestream rooms across FaceMarket, FastDH, Manager, and VivaLive. Use when building reusable room assets or onboarding a room; default watch-along has no show scheduling.
+description: Build and verify a watch-along digital-human livestream room across FaceMarket, FastDH, VivaLive Manager and VivaLive operations. Use for new room setup, continuation, or cross-platform configuration checks.
 ---
 
 # Watch-along livestream configuration
 
-Use this skill for a digital host watching a prerecorded video with viewers. Keep the prerecorded video as picture-in-picture beside the live avatar. The default format has no show/program scheduling.
+Use this skill for a digital host watching a prerecorded video with viewers. Keep the prerecorded video as picture-in-picture beside the live avatar. The default format has no show/program scheduling. Treat room setup as a resumable chain: inspect existing records before creating anything, record each new ID locally, and verify every saved stage before advancing.
 
 ## Start with a clean room folder
 
@@ -17,7 +17,7 @@ Before creating assets or entering any platform, create a room folder named `MMD
 - `平台3_Manager`
 - `平台4_VivaLive`
 
-Use `scripts/create_room.py` to create the folder skeleton. `配置前` holds the source background MP4 and avatar image/video bases. The main avatar video base and the 1v1 video base can instead live in `平台1_FM`. Keep only the selected final assets and current config files in the room folder; do not leave rejected cover versions or working drafts there.
+Use `scripts/create_room.py` to create the folder skeleton. `配置前` holds the source background MP4 and avatar image/video bases. The main avatar video base and the 1v1 video base can instead live in `平台1_FM`. Keep only the selected final assets and current config files in the room folder; do not leave rejected cover versions or working drafts there. Reuse an existing room folder when resuming.
 
 ## Prepare the room
 
@@ -25,22 +25,22 @@ Use `scripts/create_room.py` to create the folder skeleton. `配置前` holds th
 2. Create separate material for the main avatar and 1v1 avatar. Give the character a useful, detailed profile, but keep invented biography clearly fictional and avoid stating it as a fact about the footage.
 3. Select a voice that matches the host's gender presentation and personality. Keep the same host's voice consistent across Basic and Advanced unless the user asks otherwise. The user may review the selected voice later.
 4. Bind FaceMarket knowledge only to 1v1 unless the user gives a new rule. Do not add show scheduling to the default watch-along.
-5. Prepare a Manager background in MPEG-TS with H.264 video. Inspect the input streams first. If it is already H.264 with compatible audio, stream-copy it; otherwise transcode video to H.264. A sample command is in [media-preparation.md](references/media-preparation.md).
+5. Prepare a Manager background in MPEG-TS with H.264 video and AAC audio. For horizontal knowledge videos intended for a vertical room, preserve the full frame and original audio while centering it in a 720×1280 black canvas. See [media-preparation.md](references/media-preparation.md). Run `scripts/check_room.py` against the final background and cover before upload.
 6. Generate a vertical cover at 1125 × 2250, JPG/JPEG/PNG, under 2 MB. Use the actual video action, a distinct host expression with a clear outline, a readable title, and a magnified detail connected to the main action. Store the final cover in the Manager folder and make it available to VivaLive.
 
 ## Configure the four platforms
 
-Follow [platform-mapping.md](references/platform-mapping.md) to keep identifiers and fields from crossing platforms.
+Follow [platform-mapping.md](references/platform-mapping.md) to keep identifiers and fields from crossing platforms. When the account and platform allow it, use an independent authenticated API session so setup does not occupy the user's browser; [api-operations.md](references/api-operations.md) defines the read–compare–save–readback pattern. A UI or documented official API is appropriate when an internal endpoint or upload flow has not been verified.
 
 - **FaceMarket:** create/configure a main avatar and a 1v1 avatar. The usual model setup is Advanced + Hithink for main and Basic + GPT-5.5 for 1v1. Confirm the actual available voice options before saving. Put prompts, profile text, and the 1v1 knowledge file in the FM folder.
 - **FastDH:** prepare the Agent, scenario, Soul/persona, and relevant knowledge. Use the relevant FastDH field and API references for this default watch-along format. The separate FastDH package-generation and console-upload skills belong to the show-scheduling workflow. Save, read back, and compare the actual scenario configuration. Do not apply a program/schedule package to a default watch-along room.
-- **Manager:** connect the main FaceMarket avatar and FastDH scenario. The user currently handles the background-video file upload when required; prepare the TS/H.264 file first, then continue with the remaining fields.
+- **Manager:** connect the main FaceMarket avatar and FastDH scenario. Upload the prepared TS/H.264/AAC background and cover using a verified interface where available; otherwise complete the upload in the UI. Read the room detail back, including background media and cover URLs.
 - **VivaLive:** connect the Manager room and the corresponding 1v1 avatar ID (this differs from Manager's main-avatar field). Set the room category, title, host image, and cover. Choose a unique user ID from the team's authoritative roster.
 
 If an ID mapping conflicts with a newer user instruction or current platform behavior, stop and confirm before saving. Never assume that two similarly named ID fields mean the same thing.
 
 ## Finish and report
 
-Read back saved values from all platforms where possible. Check these links as one chain: main avatar → FastDH Agent/scenario → Manager room; 1v1 avatar → VivaLive avatar field. Report saved values separately from items only prepared locally. Do not claim playback, voice quality, or live behavior was verified unless it was actually tested.
+Read back saved values from all platforms where possible. Check these links as one chain: main avatar → FastDH Agent/scenario → Manager room; 1v1 avatar → VivaLive avatar field. Compare the main and 1v1 voice by actual provider and selected voice after each mode's available catalog is loaded. Confirm the unique user ID, category, cover, background, and enabled state. Record each stage as prepared, saved, read back, or playback verified; do not treat one stage as proof of another. Report the exact remaining blockers. Do not claim playback, voice quality, or live behavior was verified unless it was actually tested.
 
 Do not put credentials, API keys, cookies, private room rosters, or real platform identifiers in this reusable skill or its examples. Keep user-specific values in the room's local files.

@@ -18,7 +18,7 @@
 
 - Connect the main FaceMarket avatar and the FastDH scenario.
 - Prepare the picture-in-picture background video as TS/H.264.
-- Upload the TS file through the Manager form. Current workflow expects the user to perform this upload step; continue the rest of the room setup afterward.
+- Upload the TS file through a verified API or Manager form, then read the saved room to confirm it is attached. Media preparation alone does not complete Manager setup.
 
 ## VivaLive operations
 

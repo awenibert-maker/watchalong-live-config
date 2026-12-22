@@ -17,7 +17,7 @@ Inspect streams before conversion:
 ffprobe -v error -show_entries stream=codec_type,codec_name,width,height -of json input.mp4
 ```
 
-If video is H.264 and audio is accepted by Manager, stream-copy into MPEG-TS:
+If video is H.264 and audio is AAC, stream-copy into MPEG-TS:
 
 ```bash
 ffmpeg -i input.mp4 -map 0:v:0 -map '0:a?' -c copy -f mpegts output.ts
@@ -31,6 +31,10 @@ ffmpeg -i input.mp4 -map 0:v:0 -map '0:a?' -c:v libx264 -preset medium -crf 20 -
 
 Confirm output with `ffprobe` and record the result. Do not call the file ready just because its extension is `.ts`.
 
+For a horizontal source used in a vertical knowledge room, retain the full frame and center it on a 720×1280 **black** canvas. Keep the original audio and full duration. If available, use the separate `video-to-9-16-ts` skill for batch conversion and verification. Do not crop the source or substitute a blurred background. Uploading and playback remain separate checks.
+
 ## Cover
 
 Export the current final cover at 1125 × 2250 and keep the file under 2 MB. Use the platform's accepted JPG/JPEG/PNG format. Preserve the original video subject; avoid implying a different action or unverified scene. Keep one final version in the room's platform folders and remove superseded drafts when the user asks for final-only assets.
+
+Run `python3 scripts/check_room.py /path/to/MMDD_陪看_主播名` before upload. This checks the five folders, the one final Manager TS and cover, stream codecs, cover dimensions, and size. It does not validate whether the cover is compelling or whether uploaded media actually plays.
