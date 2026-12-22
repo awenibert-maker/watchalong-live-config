@@ -19,7 +19,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("date", help="Four-digit month/day, for example 1222")
     parser.add_argument("host", help="Host name, without path separators")
-    parser.add_argument("--root", type=Path, required=True, help="Parent asset folder, for example ~/Desktop/配置资产")
+    parser.add_argument("--root", type=Path, required=True, help="Parent asset folder, for example .../数字人直播间/配置资产")
     args = parser.parse_args()
 
     if len(args.date) != 4 or not args.date.isdigit():
