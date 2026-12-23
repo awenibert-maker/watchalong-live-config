@@ -1,6 +1,6 @@
 # API-first room operations
 
-Use a separate, authorized session for each platform through [authentication.md](authentication.md) and `scripts/credentials.py`. Read the current platform documentation and, for a web-only flow, inspect the current page's requests before using an internal endpoint. Endpoint names and payloads can change. Keep passwords, keys, tokens, and cookies in the OS keychain, process memory, or an untracked secret store; never add them to this repository or room snapshots.
+Use a separate, authorized session for each platform through [authentication.md](authentication.md) and `scripts/credentials.py`. Read the current platform documentation and, for a web-only flow, use Ego Lite as described in [browser-operations.md](browser-operations.md) to inspect the current page's requests before using an internal endpoint. Endpoint names and payloads can change. Keep passwords, keys, tokens, and cookies in the OS keychain, process memory, or an untracked secret store; never add them to this repository or room snapshots.
 
 ## Resume safely
 

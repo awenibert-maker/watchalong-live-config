@@ -33,4 +33,4 @@ Keep one session per platform for a run. Use the following relative paths with t
 | `manager` | `https://manager.vivalive.ai/vih/manager/v1/admin` | `/live-rooms?page=1&pageSize=1` |
 | `vivalive` | `https://www.vivalive.ai/viva-live-business-admin` | POST `/live-room/v1/list` with `pageNo` and `pageSize` |
 
-For web sessions, login and credential handling are implemented in the helper. If interactive authentication, account restrictions, or an interface change prevents independent authentication, use the official portal with the user's authorized session. See [api-operations.md](api-operations.md) for configuration and readback.
+For web sessions, login and credential handling are implemented in the helper. If interactive authentication, account restrictions, or an interface change prevents independent authentication, use the official portal in Ego Lite with the user's authorized session; follow [browser-operations.md](browser-operations.md). See [api-operations.md](api-operations.md) for configuration and readback.
