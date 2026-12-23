@@ -4,7 +4,7 @@
 
 ## 1. 安装
 
-准备 Python 3.10+、FFmpeg（含 `ffprobe`）和 Codex。使用 GitHub 下载时还需 Git，并确保自己的 GitHub 账号已获私有仓库访问权限。
+准备 Python 3.10+、FFmpeg（含 `ffprobe`）和 Codex。使用 GitHub 下载时还需 Git。仓库已公开，可直接克隆。
 
 在自己的 Codex 项目目录打开终端，执行：
 
