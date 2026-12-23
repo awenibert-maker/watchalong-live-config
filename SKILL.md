@@ -7,6 +7,12 @@ description: Build and verify a watch-along digital-human livestream room across
 
 Use this skill for a digital host watching a prerecorded video with viewers. Keep the prerecorded video as picture-in-picture beside the live avatar. The default format has no show/program scheduling. Treat room setup as a resumable chain: inspect existing records before creating anything, record each new ID locally, and verify every saved stage before advancing.
 
+## Load the user's own platform credentials
+
+Use [authentication.md](references/authentication.md) and the setup instructions in [README.md](README.md). Install and initialize the template on the current computer with `python3 scripts/credentials.py init` from the skill directory. Never overwrite an existing file. Read credentials through `load_credentials()` and authenticate using `PlatformSession` from `scripts/credentials.py`; never display or copy the actual values into conversation, tool commands, room files, or logs. The default file is `~/.config/watchalong-live-config/credentials.json`, and `WATCHALONG_CREDENTIALS_FILE` overrides it.
+
+Before network configuration use `python3 scripts/credentials.py check` and, when authorized, `python3 scripts/credentials.py probe`. The probe authenticates and reads one business endpoint per platform. Continue only on the platforms whose access is verified, using the user's authorized official portal if an interactive login is required. The optional FaceMarket public API Key is distinct from its web account and must only be used for the official public API.
+
 ## Start with a clean room folder
 
 Before creating assets or entering any platform, create a room folder named `MMDD_陪看_主播名` with these five subfolders:
@@ -43,4 +49,4 @@ If an ID mapping conflicts with a newer user instruction or current platform beh
 
 Read back saved values from all platforms where possible. Check these links as one chain: main avatar → FastDH Agent/scenario → Manager room; 1v1 avatar → VivaLive avatar field. Compare the main and 1v1 voice by actual provider and selected voice after each mode's available catalog is loaded. Confirm the unique user ID, category, cover, background, and enabled state. Record each stage as prepared, saved, read back, or playback verified; do not treat one stage as proof of another. Report the exact remaining blockers. Do not claim playback, voice quality, or live behavior was verified unless it was actually tested.
 
-Do not put credentials, API keys, cookies, private room rosters, or real platform identifiers in this reusable skill or its examples. Keep user-specific values in the room's local files.
+Keep actual credentials, API keys and cookies in the user-local credential file and in-memory sessions. Never put them in this reusable skill, room files or examples. Keep user-specific room IDs and private rosters outside the reusable skill.

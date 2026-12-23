@@ -12,3 +12,5 @@ __pycache__/
 *.webp
 .env
 .env.*
+credentials.json
+credentials.local.json
